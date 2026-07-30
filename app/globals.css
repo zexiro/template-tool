@@ -1,0 +1,46 @@
+@import "tailwindcss";
+@source "../**/*.{ts,tsx}";
+
+/*
+ * Tailwind v4 design tokens.
+ *
+ * Keep the two lines above exactly as they are. `@import "tailwindcss"` is the
+ * whole framework and the explicit `@source` guarantees class detection from a
+ * fresh clone. Without them the build still succeeds but ships no CSS.
+ *
+ * --color-brand here is only the FALLBACK. The live value comes from
+ * `site.brandColor` in lib/site.config.ts, which app/layout.tsx sets on <html>.
+ */
+@theme {
+  --color-brand: oklch(0.58 0.15 165);
+  --color-ink: oklch(0.22 0.02 260);
+  --color-muted: oklch(0.55 0.02 260);
+  --color-line: oklch(0.92 0.005 260);
+  --color-surface: oklch(0.985 0.003 260);
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #fff;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Soft brand wash behind the hero. */
+.brand-glow {
+  background: radial-gradient(60% 60% at 50% 0%, color-mix(in oklch, var(--color-brand) 16%, transparent), transparent 70%);
+}
+
+/* Brand tints, derived so a single colour token retypes the whole palette. */
+.bg-brand-soft {
+  background-color: color-mix(in oklch, var(--color-brand) 10%, white);
+}
+
+.text-brand-dark {
+  color: color-mix(in oklch, var(--color-brand) 82%, black);
+}
